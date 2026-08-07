@@ -1,0 +1,4 @@
+{
+  "_comment": "PLACEHOLDER — Phase 0 ships English strings inline in widgets for simplicity. This file establishes the l10n/ folder structure per the Settings & Notifications spec (multilingual support) and Localization design principle. A real ARB-based intl setup (app_en.arb, generated AppLocalizations) will be wired in when the Settings module (Phase 10, Language Settings) requires runtime language switching — introducing it earlier would add codegen overhead with no functional benefit yet.",
+  "appName": "Smart Cricket Scorer"
+}

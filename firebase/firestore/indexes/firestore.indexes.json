@@ -1,0 +1,5 @@
+{
+  "_comment": "PLACEHOLDER — populated incrementally as each phase introduces queries that need composite indexes (e.g. matches filtered by tournamentId + status + date). Firestore surfaces the exact index definition to add whenever a query fails without one; append entries here rather than relying on ad-hoc console creation, so indexes stay version-controlled per the Documentation Policy.",
+  "indexes": [],
+  "fieldOverrides": []
+}

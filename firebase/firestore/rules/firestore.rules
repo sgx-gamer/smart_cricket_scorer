@@ -1,0 +1,24 @@
+// ⚠️ PLACEHOLDER — Firestore Security Rules
+//
+// Real rules are drafted alongside Phase 1 (Authentication & User
+// Roles), once RBAC permissions are implemented in-app, per the
+// Authentication spec: "Permission validation should occur both on
+// the client side ... and on the backend for security."
+//
+// This file exists now so the `firebase/firestore/rules` folder
+// structure (per Phase 0 refinements) is in place before Phase 1
+// populates it with real, reviewed rules covering:
+//   - users, teams, players, grounds, tournaments, matches
+//   - innings, overs, balls, statistics, reports
+//   - notifications, settings, backups
+//
+// Do not deploy this placeholder to a live Firebase project.
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false; // Locked down until Phase 1 rules land.
+    }
+  }
+}

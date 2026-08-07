@@ -1,0 +1,76 @@
+name: smart_cricket_scorer
+description: Enterprise offline-first cricket scoring and tournament management platform.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+# ─────────────────────────────────────────────────────────────
+# PHASE 0 DEPENDENCY POLICY
+# Only foundation-level packages are declared here. Every
+# feature-specific package (pdf, printing, share_plus, qr_flutter,
+# image_picker, flutter_image_compress, flutter_local_notifications,
+# connectivity_plus, flutter_secure_storage, cached_network_image,
+# path_provider, firebase_auth, cloud_firestore, firebase_storage,
+# firebase_messaging, firebase_analytics, firebase_crashlytics,
+# fl_chart) will be added ONLY in the pubspec diff of the phase
+# that introduces the module requiring it. This keeps the
+# dependency graph minimal and auditable per module.
+# ─────────────────────────────────────────────────────────────
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management (approved core stack)
+  flutter_riverpod: ^2.5.1
+
+  # Navigation (approved core stack)
+  go_router: ^14.2.0
+
+  # Local Database (approved core stack)
+  isar: ^3.1.0+1
+  isar_flutter_libs: ^3.1.0+1
+  # Required by Isar to resolve the on-device storage directory.
+  # Pre-approved in your dependency list; pulled in now (not deferred)
+  # because the database bootstrap itself cannot function without it.
+  path_provider: ^2.1.4
+
+  # Firebase bootstrap only (Auth/Firestore/Storage/Messaging added per-phase)
+  firebase_core: ^3.3.0
+
+  # Core utility — permanent UUID generation for every SyncableEntity
+  uuid: ^4.4.2
+
+  # Core utility — date/time formatting used across all modules
+  intl: ^0.19.0
+
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+  # Isar ORM code generation (mandated by locked DB choice — NOT freezed/json_serializable)
+  isar_generator: ^3.1.0+1
+  build_runner: ^2.4.12
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/logos/
+    - assets/animations/
+
+  # fonts:
+  #   - family: AppFont
+  #     fonts:
+  #       - asset: assets/fonts/AppFont-Regular.ttf
+  #       - asset: assets/fonts/AppFont-Bold.ttf
+  #         weight: 700
+  # Font family intentionally left commented — add once brand font files
+  # are provided; theme currently falls back to system/Material default.
